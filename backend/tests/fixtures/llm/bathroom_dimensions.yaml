@@ -1,0 +1,21 @@
+description: >
+  The client gives the bathroom's length and width; the agent writes both as facts stated by
+  the client, asks for the ceiling height, then thanks the client.
+steps:
+  - match:
+      tool: set_fact
+      last_user_contains: 250 x 180 cm
+    respond:
+      tool_calls:
+        - name: set_fact
+          input: { key: bathroom_length, label: "Duljina kupaonice", value: "250 cm", source: stated_by_client }
+        - name: set_fact
+          input: { key: bathroom_width, label: "Širina kupaonice", value: "180 cm", source: stated_by_client }
+        - name: set_open_questions
+          input: { questions: ["Koliko je visok strop?"] }
+
+  # The request with the tools' results.
+  - match:
+      tool: set_fact
+    respond:
+      text: "Hvala!"

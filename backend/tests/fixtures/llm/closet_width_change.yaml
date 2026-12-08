@@ -1,0 +1,16 @@
+description: >
+  The client corrects the closet's width; the agent replaces the width in the package
+  "Ugradbeni ormar". It is the project's first package, number 1.
+steps:
+  - match:
+      tool: edit_package
+      last_user_contains: širok 200 cm
+    respond:
+      tool_calls:
+        - name: edit_package
+          input: { package: 1, old_text: "širina 180 cm", new_text: "širina 200 cm" }
+
+  - match:
+      tool: edit_package
+    respond:
+      text: "Ispravljeno."

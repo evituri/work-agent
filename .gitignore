@@ -1,0 +1,29 @@
+# Dependencies and build output (rebuilt by Docker)
+node_modules/
+.pnpm-store/
+.next/
+*.tsbuildinfo
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Test output
+test-results/
+playwright-report/
+blob-report/
+
+# Local files
+*.log
+.env.local
+.DS_Store
+.vscode/
+.idea/
+.claude/settings.local.json
+
+# Project documents (contract, design, plan notes): kept locally, not in the repository
+docs/

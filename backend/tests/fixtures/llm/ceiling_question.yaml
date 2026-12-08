@@ -1,0 +1,9 @@
+description: >
+  The client wants to renovate a bathroom and gives its size; the agent asks how high the
+  ceiling is.
+steps:
+  - match:
+      tool: set_fact
+      last_user_contains: renovirati kupaonicu
+    respond:
+      text: "Koliko je visok strop?"

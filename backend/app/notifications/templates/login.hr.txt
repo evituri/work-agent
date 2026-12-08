@@ -1,0 +1,9 @@
+Pozdrav,
+
+zatražili ste prijavu. Otvorite ovu poveznicu da biste se prijavili:
+
+{{ link }}
+
+Poveznica vrijedi {{ minutes }} minuta i može se upotrijebiti samo jednom.
+
+Ako niste zatražili prijavu, slobodno zanemarite ovu poruku.

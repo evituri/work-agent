@@ -1,0 +1,208 @@
+{
+  "Common": {
+    "appName": "Renovation planner",
+    "loading": "Loading…"
+  },
+  "Header": {
+    "language": "Language",
+    "languages": {
+      "hr": "Hrvatski",
+      "en": "English"
+    },
+    "settings": "Settings",
+    "admin": "Admin",
+    "logout": "Log out"
+  },
+  "Landing": {
+    "title": "Plan your renovation with the help of AI",
+    "intro": "Describe what you want to renovate, and our AI assistant turns it into a clear scope of work for each trade. Contractors read it, ask questions and leave an indicative price.",
+    "login": "Log in"
+  },
+  "Login": {
+    "title": "Log in",
+    "intro": "Enter your email address and we will send you a login link. No password needed.",
+    "email": "Email",
+    "emailPlaceholder": "name@example.com",
+    "submit": "Send link",
+    "sending": "Sending…",
+    "sent": "If this email has access, a login link is on its way. Check your inbox.",
+    "captcha": "Bot check"
+  },
+  "Verify": {
+    "checking": "Logging you in…",
+    "failed": "Login failed",
+    "backToLogin": "Back to login"
+  },
+  "Home": {
+    "title": "Welcome",
+    "greeting": "Welcome, {name}",
+    "intro": "Your renovation projects will appear here soon."
+  },
+  "Settings": {
+    "title": "Settings",
+    "name": "Name",
+    "language": "Language",
+    "save": "Save",
+    "saving": "Saving…",
+    "saved": "Your settings are saved."
+  },
+  "Admin": {
+    "title": "Users",
+    "email": "Email",
+    "name": "Name",
+    "roles": "Roles",
+    "language": "Language",
+    "createdAt": "Created",
+    "whitelist": "Whitelist",
+    "roleNames": {
+      "admin": "admin",
+      "client": "client",
+      "contractor": "contractor"
+    }
+  },
+  "Whitelist": {
+    "title": "Whitelist",
+    "intro": "Only addresses on this list can create an account. Removing an address does not affect an existing account.",
+    "input": "Addresses to add",
+    "inputHint": "Separate them with new lines, commas or spaces.",
+    "add": "Add",
+    "adding": "Adding…",
+    "added": "{count, plural, one {# address added.} other {# addresses added.}}",
+    "invalidEmail": "Invalid address: {email}. Nothing was added.",
+    "email": "Email",
+    "addedAt": "Added",
+    "addedBy": "Added by",
+    "account": "Account",
+    "hasAccount": "created",
+    "noAccount": "not yet",
+    "remove": "Remove",
+    "removed": "{email} was removed.",
+    "empty": "The list is empty.",
+    "back": "Back to users"
+  },
+  "Forbidden": {
+    "title": "No access",
+    "text": "This page is for admins only."
+  },
+  "Errors": {
+    "invalid_email": "Enter a valid email address.",
+    "captcha_failed": "The bot check failed. Please try again.",
+    "rate_limited": "Too many link requests. Please try again in a few minutes.",
+    "token_invalid": "This login link is not valid.",
+    "token_expired": "This login link has expired. Ask for a new one.",
+    "token_used": "This login link was already used. Ask for a new one.",
+    "email_not_allowed": "This email address has no access to the app.",
+    "too_long": "The text is too long.",
+    "invalid_locale": "Unknown language.",
+    "not_authenticated": "Please log in again.",
+    "forbidden": "You have no access.",
+    "unknown_error": "Something went wrong. Please try again.",
+    "not_found": "Page not found.",
+    "required": "This field is required.",
+    "agent_working": "The assistant is still working. Please wait until it has finished.",
+    "version_conflict": "A newer version was saved meanwhile. Reload the page and make your change again.",
+    "ai_failed": "The assistant cannot answer right now. Your message is saved; please try again.",
+    "ai_loop_limit": "The assistant could not finish its answer. Please try again, perhaps with a shorter message.",
+    "unsupported_file_type": "This file type is not supported. Send a JPEG, PNG, WebP or HEIC photo.",
+    "file_too_large": "The photo is too large (at most 15 MB).",
+    "photo_limit_reached": "The project already has the most photos allowed (30).",
+    "too_many_photos": "One message can carry at most 10 photos.",
+    "unknown_photo": "The photo was not found. Please add it again."
+  },
+  "Projects": {
+    "title": "My projects",
+    "new": "New project",
+    "questions": "{count, plural, one {# question} other {# questions}}",
+    "noPackages": "No work packages yet. Keep talking with the assistant.",
+    "changed": "Last change {when}",
+    "emptyTitle": "You have no projects yet",
+    "emptyText": "Describe what you want to renovate, and the assistant will write a plan of work for contractors.",
+    "emptyAction": "Start your first project"
+  },
+  "NewProject": {
+    "back": "My projects",
+    "title": "New project",
+    "intro": "Give the project a name. Everything else you will settle with the assistant in the chat.",
+    "name": "Project name",
+    "namePlaceholder": "e.g. Flat in Trešnjevka",
+    "city": "City",
+    "optional": "(optional)",
+    "create": "Start the conversation",
+    "creating": "Creating…",
+    "onlyClients": "Only clients can open projects."
+  },
+  "Workspace": {
+    "back": "My projects",
+    "views": "View",
+    "viewChat": "Chat",
+    "viewPanel": "Overview · {count, plural, =0 {no packages} one {# package} other {# packages}}",
+    "chat": "Chat",
+    "panel": "Project overview",
+    "aiLabel": "AI",
+    "disclosure": "You are talking to an AI assistant. It can make mistakes, so check the measurements before sending them to contractors.",
+    "empty": "Describe what you want to renovate: the room, its size, what bothers you and what you want to achieve. You can add photos too.",
+    "message": "Message",
+    "placeholder": "Describe what you want…",
+    "addPhoto": "Add a photo",
+    "removePhoto": "Remove photo",
+    "send": "Send",
+    "working": "The assistant is working…",
+    "photo": "Photo",
+    "readOnly": "This is another user's project. You can only view it.",
+    "facts": "What we know",
+    "noFacts": "The assistant will note here what it learns: measurements, condition, wishes.",
+    "questions": "Still to find out",
+    "packages": "Work packages",
+    "noPackages": "The assistant will write the work packages once it knows enough.",
+    "packageMeta": "version {version} · {when}"
+  },
+  "Sources": {
+    "stated_by_client": "stated by client",
+    "measured": "measured",
+    "estimated_from_photos": "estimated from photos",
+    "short": {
+      "stated_by_client": "CLIENT",
+      "measured": "MEASURED",
+      "estimated_from_photos": "PHOTO"
+    },
+    "legend": "CLIENT stated by client · MEASURED measured · PHOTO estimated from photos"
+  },
+  "Package": {
+    "back": "My projects",
+    "editing": "Editing",
+    "version": "Version",
+    "meta": "{author} · {date}",
+    "author_ai": "written by the AI assistant",
+    "author_client": "edited by the client",
+    "authorShort_ai": "AI",
+    "authorShort_client": "client",
+    "downloadPdf": "Download PDF",
+    "edit": "Edit",
+    "save": "Save as version {version}",
+    "saving": "Saving…",
+    "cancel": "Cancel",
+    "titleLabel": "Package name",
+    "toolbar": "Formatting",
+    "heading": "Heading",
+    "bold": "Bold",
+    "bulletList": "List",
+    "orderedList": "Numbered list",
+    "table": "Table",
+    "editHint": "If you change a measurement, write its source too, e.g. “stated by client”.",
+    "locked": "The assistant is working on the project. You can edit once it has finished.",
+    "oldVersion": "You are viewing old version {version}.",
+    "showLatest": "Show the latest",
+    "versions": "Versions",
+    "questions": "Open questions",
+    "noQuestions": "No open questions.",
+    "delete": "Delete package",
+    "deleteTitle": "Delete the package?",
+    "deleteText": "The package “{title}” will disappear from the project, and the assistant will no longer see it.",
+    "deleteConfirm": "Delete",
+    "deleteCancel": "Cancel",
+    "saved": "Saved as version {version}."
+  },
+  "Time": {
+    "justNow": "just now"
+  }
+}

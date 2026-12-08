@@ -1,0 +1,40 @@
+description: >
+  The client wants a closet in the hallway and new tiles in the bathroom; the agent writes two
+  work packages, "Ugradbeni ormar" and "Keramičarski radovi", in one answer.
+steps:
+  - match:
+      tool: create_package
+      last_user_contains: ormar u hodniku i nove pločice
+    respond:
+      tool_calls:
+        - name: create_package
+          input:
+            title: "Ugradbeni ormar"
+            content: |
+              ## Opseg radova
+              - Izrada i montaža ugradbenog ormara u hodniku, od poda do stropa
+              - Klizna vrata
+
+              ## Količine
+              - širina 180 cm (naveo klijent)
+
+              ## Otvorena pitanja
+              - Kolika je visina stropa u hodniku?
+        - name: create_package
+          input:
+            title: "Keramičarski radovi"
+            content: |
+              ## Opseg radova
+              - Zidne pločice do stropa
+              - Podne pločice s padom prema slivniku
+
+              ## Količine
+              - pod 4,5 m² (naveo klijent)
+
+              ## Otvorena pitanja
+              - Tko kupuje pločice?
+
+  - match:
+      tool: create_package
+    respond:
+      text: "Dodao sam dva paketa radova."

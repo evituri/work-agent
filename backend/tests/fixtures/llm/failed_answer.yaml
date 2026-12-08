@@ -1,0 +1,27 @@
+description: >
+  The agent starts a tiling package, then the AI has no answer for the next request (the
+  answer fails). When the client writes again, the AI answers normally.
+steps:
+  - match:
+      tool: create_package
+      last_user_contains: novu keramiku
+    respond:
+      tool_calls:
+        - name: create_package
+          input:
+            title: "Keramičarski radovi"
+            content: |
+              ## Opseg radova
+              - Zidne pločice do stropa
+              - Podne pločice s padom prema slivniku
+
+              ## Otvorena pitanja
+              - Tko kupuje pločice?
+
+  # No step for the request with create_package's result: the fake AI fails it.
+
+  - match:
+      tool: create_package
+      last_user_contains: što još trebate
+    respond:
+      text: "Možete li poslati fotografiju?"

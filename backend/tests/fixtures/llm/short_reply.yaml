@@ -1,0 +1,8 @@
+description: >
+  The agent answers every message with a short reply and changes nothing.
+steps:
+  - match:
+      tool: set_fact
+    repeat: true
+    respond:
+      text: "U redu."

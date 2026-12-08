@@ -1,0 +1,72 @@
+# Development only, on top of docker-compose.shared.yml. A plain `docker compose up` loads both,
+# because .env sets COMPOSE_FILE=docker-compose.shared.yml:docker-compose.dev.yml.
+#   frontend  http://localhost:3000
+#   backend   http://localhost:8000 (API docs at /api/docs)
+#   db        localhost:5433
+#   mailpit   http://localhost:8025 (every email the app sends lands here)
+#
+# Development values only: Mailpit instead of a real mail service, Cloudflare's always-pass
+# Turnstile test keys, a fixed session secret, and the source code mounted with auto-reload.
+#
+# The backend reads the `ant auth login` profile from ~/.config/anthropic. The stack starts
+# without it; only AI calls fail until you run `ant auth login` on the host. Run it (or
+# `mkdir -p ~/.config/anthropic`) before the first `up`, otherwise Docker creates the folder
+# owned by root. No API key is set anywhere: the SDK finds the login itself.
+
+services:
+  db:
+    ports:
+      - "5433:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+  mailpit:
+    image: axllent/mailpit:v1.34
+    ports:
+      - "8025:8025"
+    healthcheck:
+      test: ["CMD", "/mailpit", "readyz"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  backend:
+    build:
+      target: dev
+    environment:
+      APP_ENV: dev
+      FRONTEND_URL: http://localhost:3000
+      SESSION_SECRET: dev-session-secret-change-me-0123456789
+      SMTP_HOST: mailpit
+      SMTP_PORT: "1025"
+      MAIL_FROM: noreply@example.com
+      ANTHROPIC_CONFIG_DIR: /anthropic-config
+      TURNSTILE_SECRET_KEY: 1x0000000000000000000000000000000AA
+    ports:
+      - "8000:8000"
+    volumes:
+      - type: bind
+        source: ${HOME}/.config/anthropic
+        target: /anthropic-config
+        bind:
+          create_host_path: true
+      - ./backend:/app
+    depends_on:
+      mailpit:
+        condition: service_healthy
+    # Apply the migrations, then serve with auto-reload on the mounted source.
+    command: ["sh", "-c", "alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"]
+
+  frontend:
+    environment:
+      NEXT_PUBLIC_TURNSTILE_SITE_KEY: 1x00000000000000000000AA
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+      - /app/.next
+    command: ["pnpm", "exec", "next", "dev", "-H", "0.0.0.0", "-p", "3000"]
+
+volumes:
+  db-data:

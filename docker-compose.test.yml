@@ -1,0 +1,108 @@
+# Test stack, on top of docker-compose.shared.yml. Used only by ./test.sh, always as Compose
+# project "work-agent-test":
+#
+#   docker compose -p work-agent-test -f docker-compose.shared.yml -f docker-compose.test.yml ...
+#
+# Relative paths below are relative to the project root.
+#
+# What it adds to the shared services:
+# - nothing is published on the host and nothing from the host is mounted into the app (no source
+#   mounts, no ~/.config/anthropic); the database lives in tmpfs, so every run starts empty and
+#   development data is never touched;
+# - its own Mailpit, the fake AI server (llm-mock) for the backend, Cloudflare's always-pass
+#   Turnstile test keys and a test session secret;
+# - the frontend is a production build (next build && next start);
+# - test.sh runs pytest in the backend container and the type check, lint and component tests
+#   in the frontend container (both images contain their tests and test tools);
+# - the Playwright container (e2e), in the "tests" profile, so it starts only when test.sh runs it.
+
+x-backend-test-env: &backend-test-env
+  APP_ENV: dev
+  FRONTEND_URL: http://frontend:3000
+  SESSION_SECRET: test-session-secret-0123456789abcdef
+  SMTP_HOST: mailpit
+  SMTP_PORT: "1025"
+  MAIL_FROM: noreply@example.com
+  # The SDK reads these itself. The token is a dummy that only the fake AI server sees.
+  ANTHROPIC_BASE_URL: http://llm-mock:9000
+  ANTHROPIC_AUTH_TOKEN: llm-mock-dummy-token
+  # Cloudflare's test secret key: accepts the dummy token XXXX.DUMMY.TOKEN.XXXX.
+  TURNSTILE_SECRET_KEY: 1x0000000000000000000000000000000AA
+  # The agent's knowledge files: the test one in backend/tests/fixtures/knowledge, which the
+  # dev image holds at this path (the tests folder is part of the image, nothing is mounted).
+  KNOWLEDGE_DIR: /app/tests/fixtures/knowledge
+
+services:
+  db:
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      # TCP, not the socket: the image's first-start init server listens on the socket only.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-p", "5432"]
+      interval: 2s
+      timeout: 3s
+      retries: 60
+
+  mailpit:
+    image: axllent/mailpit:v1.34
+    healthcheck:
+      test: ["CMD", "/mailpit", "readyz"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  # Serves the API for the browser tests, and runs pytest for the backend suite
+  # (`docker compose run backend python -m pytest`): the tests load the app in-process.
+  backend:
+    image: work-agent-test-backend
+    build:
+      target: dev
+    volumes: !reset []
+    environment:
+      <<: *backend-test-env
+      MAILPIT_URL: http://mailpit:8025
+      LLM_MOCK_URL: http://llm-mock:9000
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)"]
+      interval: 3s
+      timeout: 5s
+      retries: 3
+      start_period: 120s
+
+  frontend:
+    image: work-agent-test-frontend
+    volumes: !reset []
+    # The production build is made inside the frontend image (its Dockerfile copies
+    # the source and keeps the development dependencies); the Turnstile site key comes from
+    # this environment and is inlined by `next build`. NODE_ENV is pinned so a development
+    # value from another Compose file cannot leak into the build.
+    environment:
+      NEXT_PUBLIC_TURNSTILE_SITE_KEY: 1x00000000000000000000AA
+      NODE_ENV: production
+      HOSTNAME: 0.0.0.0
+    command: ["sh", "-c", "pnpm exec next build && exec pnpm exec next start -H 0.0.0.0 -p 3000"]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/hr/login').then(r => process.exit(r.status < 500 ? 0 : 1), () => process.exit(1))"]
+      interval: 5s
+      timeout: 5s
+      retries: 3
+      start_period: 600s
+
+  llm-mock:
+    build: backend/tests/llm-mock
+    image: work-agent-test-llm-mock
+    volumes:
+      - ./backend/tests/fixtures/llm:/fixtures/llm:ro
+
+  # Playwright runner.
+  e2e:
+    build: e2e
+    image: work-agent-test-e2e
+    profiles: [tests]
+    ipc: host
+    init: true
+    environment:
+      E2E_BASE_URL: http://frontend:3000
+      MAILPIT_URL: http://mailpit:8025
+      LLM_MOCK_URL: http://llm-mock:9000
+      CI: "1"

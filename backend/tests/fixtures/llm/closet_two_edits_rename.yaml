@@ -1,0 +1,20 @@
+description: >
+  In one answer the agent makes two edits to the package "Ugradbeni ormar" and renames it
+  "Ormar u hodniku". It is the project's first package, number 1.
+steps:
+  - match:
+      tool: rename_package
+      last_user_contains: krilna vrata
+    respond:
+      tool_calls:
+        - name: edit_package
+          input: { package: 1, old_text: "- Klizna vrata", new_text: "- Krilna vrata" }
+        - name: edit_package
+          input: { package: 1, old_text: "dubina 60 cm (procjena s fotografija)", new_text: "dubina 65 cm (naveo klijent)" }
+        - name: rename_package
+          input: { package: 1, title: "Ormar u hodniku" }
+
+  - match:
+      tool: rename_package
+    respond:
+      text: "Promijenio sam vrata, dubinu i naziv paketa."

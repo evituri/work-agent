@@ -1,0 +1,27 @@
+description: >
+  The client wants new tiles in the bathroom; the agent writes the work package
+  "Keramičarski radovi".
+steps:
+  - match:
+      tool: create_package
+      last_user_contains: nove pločice
+    respond:
+      tool_calls:
+        - name: create_package
+          input:
+            title: "Keramičarski radovi"
+            content: |
+              ## Opseg radova
+              - Zidne pločice do stropa
+              - Podne pločice s padom prema slivniku
+
+              ## Količine
+              - pod 4,5 m² (naveo klijent)
+
+              ## Otvorena pitanja
+              - Tko kupuje pločice?
+
+  - match:
+      tool: create_package
+    respond:
+      text: "Napisao sam paket za keramiku."

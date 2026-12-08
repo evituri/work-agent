@@ -1,0 +1,31 @@
+description: >
+  The client states the floor area; later, from a photo, the agent estimates a different
+  floor area and tries to write it over the client's value.
+steps:
+  # First message: the client states the floor area.
+  - match:
+      tool: set_fact
+      last_user_contains: "4,5 m²"
+    respond:
+      tool_calls:
+        - name: set_fact
+          input: { key: floor_area, label: "Površina poda", value: "4,5 m²", source: stated_by_client }
+
+  - match:
+      tool: set_fact
+    respond:
+      text: "Zapisao sam površinu poda."
+
+  # Second message, with a photo: the agent's estimate from the photo.
+  - match:
+      tool: set_fact
+      last_user_contains: fotografij
+    respond:
+      tool_calls:
+        - name: set_fact
+          input: { key: floor_area, label: "Površina poda", value: "5 m²", source: estimated_from_photos }
+
+  - match:
+      tool: set_fact
+    respond:
+      text: "U redu."

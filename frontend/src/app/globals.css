@@ -1,0 +1,173 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+/*
+ * Design tokens (docs/design.md). Every colour, font, size and radius in the app comes from here,
+ * used through Tailwind utilities (bg-surface, text-attention-foreground, rounded-card, text-body…).
+ * Components never use hex codes or arbitrary values; lint rejects them.
+ */
+:root {
+  /* Colour */
+  --background: #f6f4ef;
+  --surface: #ffffff;
+  --surface-muted: #efebe3;
+  --border: #e7e5e4;
+  --foreground: #1c1917;
+  --muted-foreground: #57534e;
+  --primary: #1f5e4b;
+  --primary-hover: #123b2f;
+  --primary-foreground: #ffffff;
+  --primary-soft: #dcebe4;
+  --primary-soft-foreground: #14453a;
+  --attention: #fcebd9;
+  --attention-foreground: #7c2d12;
+  --danger: #b91c1c;
+  --placeholder: #d6d3d1;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-border: var(--border);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-soft-foreground: var(--primary-soft-foreground);
+  --color-attention: var(--attention);
+  --color-attention-foreground: var(--attention-foreground);
+  --color-danger: var(--danger);
+  --color-placeholder: var(--placeholder);
+
+  /* Names shadcn/ui components expect, mapped onto the tokens above. No colour may share a name
+     with a text size below (card, secondary…): `text-<name>` would then set the colour, not the size. */
+  --color-popover: var(--surface);
+  --color-popover-foreground: var(--foreground);
+  --color-muted: var(--surface-muted);
+  --color-accent: var(--surface-muted);
+  --color-accent-foreground: var(--foreground);
+  --color-destructive: var(--danger);
+  --color-input: var(--border);
+  --color-ring: var(--primary);
+
+  /* Type: Manrope for everything, IBM Plex Mono for numbers in tables and version numbers. */
+  --font-sans: 'Manrope Variable', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --text-page: 1.75rem; /* page title 28 / 800 */
+  --text-page--line-height: 1.2;
+  --text-page--letter-spacing: -0.01em;
+  --text-section: 1.125rem; /* section title 18 / 800 */
+  --text-section--line-height: 1.4;
+  --text-value: 1.0625rem; /* fact value 17 / 800 */
+  --text-value--line-height: 1.35;
+  --text-card: 1rem; /* card title 15–16 / 800 */
+  --text-card--line-height: 1.4;
+  --text-body: 0.9375rem; /* body, chat 15 / 400 */
+  --text-body--line-height: 1.6;
+  --text-secondary: 0.875rem; /* secondary 14 / 400 */
+  --text-secondary--line-height: 1.5;
+  --text-small: 0.8125rem; /* small, labels 13 / 600 */
+  --text-small--line-height: 1.45;
+  --text-label: 0.75rem; /* fact label 12 */
+  --text-label--line-height: 1.4;
+  --text-tag: 0.6875rem; /* tags 11 / 600 */
+  --text-tag--line-height: 1.4;
+  --text-tag--letter-spacing: 0.04em;
+
+  /* Shape: cards 20, tiles and inner boxes 12, chat bubbles 18; buttons, inputs, tags pill. */
+  --radius-card: 1.25rem;
+  --radius-bubble: 1.125rem;
+  --radius-tile: 0.75rem;
+  --radius-pill: 9999px;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 0.75rem;
+
+  /* Layout widths */
+  --container-page: 72rem;
+  --container-form: 32.5rem;
+  --container-bubble: 36rem;
+
+  --animate-pulse-dot: pulse-dot 1.4s ease-in-out infinite;
+  @keyframes pulse-dot {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.3;
+    }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    @apply bg-background font-sans text-foreground;
+  }
+  body {
+    @apply min-h-screen bg-background text-body text-foreground antialiased;
+  }
+  a {
+    @apply text-primary hover:text-primary-hover;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+}
+
+/* A package document rendered from markdown (also used inside the editor). */
+@layer components {
+  .doc {
+    @apply flex flex-col gap-3 text-body text-foreground;
+  }
+  .doc h1,
+  .doc h2 {
+    @apply mt-2 text-section font-extrabold;
+  }
+  .doc h3,
+  .doc h4 {
+    @apply mt-1 text-card font-extrabold;
+  }
+  .doc ul {
+    @apply list-disc pl-5;
+  }
+  .doc ol {
+    @apply list-decimal pl-5;
+  }
+  .doc li > p {
+    @apply m-0;
+  }
+  .doc strong {
+    @apply font-extrabold;
+  }
+  .doc code {
+    @apply rounded-sm bg-surface-muted px-1 font-mono text-small;
+  }
+  .doc .table-box {
+    @apply overflow-x-auto rounded-tile border;
+  }
+  .doc table {
+    @apply w-full border-collapse text-secondary;
+  }
+  .doc th {
+    @apply px-3.5 py-2.5 text-left text-tag font-semibold tracking-wide text-muted-foreground uppercase;
+  }
+  .doc td {
+    @apply border-t px-3.5 py-2.5 align-top;
+  }
+  .doc th[align='right'],
+  .doc td[align='right'] {
+    @apply text-right font-mono font-medium;
+  }
+  .doc td p,
+  .doc th p {
+    @apply m-0;
+  }
+}

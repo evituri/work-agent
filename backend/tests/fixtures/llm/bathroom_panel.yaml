@@ -1,0 +1,26 @@
+description: >
+  The client gives the bathroom's size in the browser; the agent writes the length as a fact
+  stated by the client, starts the tiling package and thanks the client.
+steps:
+  - match:
+      tool: create_package
+      last_user_contains: kupaonica 250 x 180 cm
+    respond:
+      tool_calls:
+        - name: set_fact
+          input: { key: bathroom_length, label: "Duljina kupaonice", value: "250 cm", source: stated_by_client }
+        - name: create_package
+          input:
+            title: "Keramičarski radovi"
+            content: |
+              ## Opseg radova
+              - Zidne pločice do stropa
+              - Podne pločice s padom prema slivniku
+
+              ## Količine
+              - duljina kupaonice 250 cm (naveo klijent)
+
+  - match:
+      tool: create_package
+    respond:
+      text: "Hvala!"

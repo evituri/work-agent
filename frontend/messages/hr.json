@@ -1,0 +1,208 @@
+{
+  "Common": {
+    "appName": "Planer obnove",
+    "loading": "Učitavanje…"
+  },
+  "Header": {
+    "language": "Jezik",
+    "languages": {
+      "hr": "Hrvatski",
+      "en": "English"
+    },
+    "settings": "Postavke",
+    "admin": "Administracija",
+    "logout": "Odjava"
+  },
+  "Landing": {
+    "title": "Planirajte obnovu uz pomoć umjetne inteligencije",
+    "intro": "Opišite što želite obnoviti, a naš AI asistent pretvorit će to u jasan opis radova za svaki zanat. Izvođači ga pročitaju, postave pitanja i ostave okvirnu cijenu.",
+    "login": "Prijava"
+  },
+  "Login": {
+    "title": "Prijava",
+    "intro": "Upišite svoju e-adresu i poslat ćemo vam poveznicu za prijavu. Lozinka vam ne treba.",
+    "email": "E-adresa",
+    "emailPlaceholder": "ime@primjer.hr",
+    "submit": "Pošalji poveznicu",
+    "sending": "Šaljem…",
+    "sent": "Ako ova e-adresa ima pristup, poveznica za prijavu je na putu. Provjerite svoj pretinac.",
+    "captcha": "Provjera da niste robot"
+  },
+  "Verify": {
+    "checking": "Prijavljujemo vas…",
+    "failed": "Prijava nije uspjela",
+    "backToLogin": "Natrag na prijavu"
+  },
+  "Home": {
+    "title": "Dobro došli",
+    "greeting": "Dobro došli, {name}",
+    "intro": "Ovdje će uskoro biti vaši projekti obnove."
+  },
+  "Settings": {
+    "title": "Postavke",
+    "name": "Ime",
+    "language": "Jezik",
+    "save": "Spremi",
+    "saving": "Spremam…",
+    "saved": "Postavke su spremljene."
+  },
+  "Admin": {
+    "title": "Korisnici",
+    "email": "E-adresa",
+    "name": "Ime",
+    "roles": "Uloge",
+    "language": "Jezik",
+    "createdAt": "Otvoren",
+    "whitelist": "Popis dopuštenih adresa",
+    "roleNames": {
+      "admin": "administrator",
+      "client": "klijent",
+      "contractor": "izvođač"
+    }
+  },
+  "Whitelist": {
+    "title": "Popis dopuštenih adresa",
+    "intro": "Račun mogu otvoriti samo adrese s ovog popisa. Uklanjanje adrese ne utječe na račun koji već postoji.",
+    "input": "Adrese za dodavanje",
+    "inputHint": "Odvojite ih novim retkom, zarezom ili razmakom.",
+    "add": "Dodaj",
+    "adding": "Dodajem…",
+    "added": "{count, plural, one {Dodana je # adresa.} few {Dodane su # adrese.} other {Dodano je # adresa.}}",
+    "invalidEmail": "Neispravna adresa: {email}. Ništa nije dodano.",
+    "email": "E-adresa",
+    "addedAt": "Dodano",
+    "addedBy": "Dodao/la",
+    "account": "Račun",
+    "hasAccount": "otvoren",
+    "noAccount": "nije otvoren",
+    "remove": "Ukloni",
+    "removed": "Adresa {email} je uklonjena.",
+    "empty": "Popis je prazan.",
+    "back": "Natrag na korisnike"
+  },
+  "Forbidden": {
+    "title": "Nemate pristup",
+    "text": "Ova stranica dostupna je samo administratorima."
+  },
+  "Errors": {
+    "invalid_email": "Upišite ispravnu e-adresu.",
+    "captcha_failed": "Provjera da niste robot nije uspjela. Pokušajte ponovno.",
+    "rate_limited": "Previše zahtjeva za poveznicu. Pokušajte ponovno za nekoliko minuta.",
+    "token_invalid": "Ova poveznica za prijavu nije ispravna.",
+    "token_expired": "Ova poveznica za prijavu je istekla. Zatražite novu.",
+    "token_used": "Ova poveznica za prijavu već je iskorištena. Zatražite novu.",
+    "email_not_allowed": "Ova e-adresa nema pristup aplikaciji.",
+    "too_long": "Tekst je predug.",
+    "invalid_locale": "Nepoznat jezik.",
+    "not_authenticated": "Prijavite se ponovno.",
+    "forbidden": "Nemate pristup.",
+    "unknown_error": "Nešto je pošlo po zlu. Pokušajte ponovno.",
+    "not_found": "Stranica nije pronađena.",
+    "required": "Ovo polje je obavezno.",
+    "agent_working": "Asistent još radi. Pričekajte da završi.",
+    "version_conflict": "U međuvremenu je nastala novija verzija. Osvježite stranicu i ponovite izmjenu.",
+    "ai_failed": "Asistent trenutno ne može odgovoriti. Vaša poruka je spremljena, pokušajte ponovno.",
+    "ai_loop_limit": "Asistent nije uspio dovršiti odgovor. Pokušajte ponovno, možda kraćom porukom.",
+    "unsupported_file_type": "Ova vrsta datoteke nije podržana. Pošaljite JPEG, PNG, WebP ili HEIC fotografiju.",
+    "file_too_large": "Fotografija je prevelika (najviše 15 MB).",
+    "photo_limit_reached": "Projekt već ima najviše dopuštenih fotografija (30).",
+    "too_many_photos": "Jedna poruka može imati najviše 10 fotografija.",
+    "unknown_photo": "Fotografija nije pronađena. Dodajte je ponovno."
+  },
+  "Projects": {
+    "title": "Moji projekti",
+    "new": "Novi projekt",
+    "questions": "{count, plural, one {# pitanje} few {# pitanja} other {# pitanja}}",
+    "noPackages": "Još nema paketa radova. Nastavite razgovor s asistentom.",
+    "changed": "Zadnja promjena {when}",
+    "emptyTitle": "Još nemate projekata",
+    "emptyText": "Opišite što želite obnoviti, a asistent će napraviti plan radova za izvođače.",
+    "emptyAction": "Započni prvi projekt"
+  },
+  "NewProject": {
+    "back": "Moji projekti",
+    "title": "Novi projekt",
+    "intro": "Dajte projektu ime. Sve ostalo dogovorit ćete s asistentom u razgovoru.",
+    "name": "Naziv projekta",
+    "namePlaceholder": "npr. Stan Trešnjevka",
+    "city": "Grad",
+    "optional": "(nije obavezno)",
+    "create": "Započni razgovor",
+    "creating": "Stvaram…",
+    "onlyClients": "Projekte mogu otvarati samo klijenti."
+  },
+  "Workspace": {
+    "back": "Moji projekti",
+    "views": "Prikaz",
+    "viewChat": "Razgovor",
+    "viewPanel": "Pregled · {count, plural, =0 {bez paketa} one {# paket} few {# paketa} other {# paketa}}",
+    "chat": "Razgovor",
+    "panel": "Pregled projekta",
+    "aiLabel": "AI",
+    "disclosure": "Razgovarate s AI asistentom. Može pogriješiti, zato provjerite mjere prije slanja izvođačima.",
+    "empty": "Opišite što želite obnoviti: prostoriju, mjere, što vam smeta i što želite postići. Možete dodati i fotografije.",
+    "message": "Poruka",
+    "placeholder": "Opišite što želite…",
+    "addPhoto": "Dodaj fotografiju",
+    "removePhoto": "Ukloni fotografiju",
+    "send": "Pošalji",
+    "working": "Asistent radi…",
+    "photo": "Fotografija",
+    "readOnly": "Ovo je projekt drugog korisnika. Možete ga samo pregledati.",
+    "facts": "Što znamo",
+    "noFacts": "Asistent će ovdje upisati ono što sazna: mjere, stanje, želje.",
+    "questions": "Još trebamo znati",
+    "packages": "Paketi radova",
+    "noPackages": "Asistent će napisati pakete radova kad sazna dovoljno.",
+    "packageMeta": "verzija {version} · {when}"
+  },
+  "Sources": {
+    "stated_by_client": "naveo klijent",
+    "measured": "izmjereno",
+    "estimated_from_photos": "procjena s fotografija",
+    "short": {
+      "stated_by_client": "KLIJENT",
+      "measured": "MJERENO",
+      "estimated_from_photos": "FOTO"
+    },
+    "legend": "KLIJENT naveo klijent · MJERENO izmjereno · FOTO procjena s fotografija"
+  },
+  "Package": {
+    "back": "Moji projekti",
+    "editing": "Uređivanje",
+    "version": "Verzija",
+    "meta": "{author} · {date}",
+    "author_ai": "napisao AI asistent",
+    "author_client": "uredio klijent",
+    "authorShort_ai": "AI",
+    "authorShort_client": "klijent",
+    "downloadPdf": "Preuzmi PDF",
+    "edit": "Uredi",
+    "save": "Spremi kao verziju {version}",
+    "saving": "Spremam…",
+    "cancel": "Odustani",
+    "titleLabel": "Naziv paketa",
+    "toolbar": "Oblikovanje",
+    "heading": "Naslov",
+    "bold": "Podebljano",
+    "bulletList": "Popis",
+    "orderedList": "Numerirani popis",
+    "table": "Tablica",
+    "editHint": "Ako promijenite mjeru, napišite i izvor, npr. „naveo klijent”.",
+    "locked": "Asistent radi na projektu. Uređivanje je moguće kad završi.",
+    "oldVersion": "Gledate staru verziju {version}.",
+    "showLatest": "Prikaži najnoviju",
+    "versions": "Verzije",
+    "questions": "Otvorena pitanja",
+    "noQuestions": "Nema otvorenih pitanja.",
+    "delete": "Obriši paket",
+    "deleteTitle": "Obrisati paket?",
+    "deleteText": "Paket „{title}” nestat će iz projekta, a asistent ga više neće vidjeti.",
+    "deleteConfirm": "Obriši",
+    "deleteCancel": "Odustani",
+    "saved": "Spremljeno kao verzija {version}."
+  },
+  "Time": {
+    "justNow": "upravo"
+  }
+}

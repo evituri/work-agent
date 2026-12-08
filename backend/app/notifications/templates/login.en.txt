@@ -1,0 +1,9 @@
+Hello,
+
+you asked to log in. Open this link to log in:
+
+{{ link }}
+
+The link is valid for {{ minutes }} minutes and works only once.
+
+If you did not ask to log in, you can ignore this email.

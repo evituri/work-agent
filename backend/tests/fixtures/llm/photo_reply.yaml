@@ -1,0 +1,8 @@
+description: >
+  The client sends a photo of the current state; the agent says what it sees.
+steps:
+  - match:
+      tool: set_fact
+      last_user_contains: trenutno stanje
+    respond:
+      text: "Vidim stare pločice."

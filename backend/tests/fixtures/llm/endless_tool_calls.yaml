@@ -1,0 +1,10 @@
+description: >
+  The AI never finishes: on every request it calls set_open_questions again.
+steps:
+  - match:
+      tool: set_open_questions
+    repeat: true
+    respond:
+      tool_calls:
+        - name: set_open_questions
+          input: { questions: ["Pitanje?"] }

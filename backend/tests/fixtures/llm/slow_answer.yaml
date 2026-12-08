@@ -1,0 +1,14 @@
+description: >
+  The agent answers the first message slowly (2 seconds); later messages are answered at once.
+steps:
+  - match:
+      tool: set_fact
+    respond:
+      delay_ms: 2000
+      text: "Pogledat ću to, trenutak."
+
+  - match:
+      tool: set_fact
+    repeat: true
+    respond:
+      text: "U redu."

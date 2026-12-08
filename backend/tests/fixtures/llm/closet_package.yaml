@@ -1,0 +1,34 @@
+description: >
+  The client also wants a built-in closet in the hallway; the agent writes the work package
+  "Ugradbeni ormar".
+steps:
+  - match:
+      tool: create_package
+      last_user_contains: ugradbeni ormar
+    respond:
+      tool_calls:
+        - name: create_package
+          input:
+            title: "Ugradbeni ormar"
+            content: |
+              ## Opseg radova
+              - Izrada i montaža ugradbenog ormara u hodniku, od poda do stropa
+              - Klizna vrata
+
+              ## Nije uključeno
+              - Bojanje zidova hodnika
+
+              ## Količine
+              - širina 180 cm (naveo klijent)
+              - dubina 60 cm (procjena s fotografija)
+
+              ## Materijali
+              - Iverica i okov: nabavlja izvođač
+
+              ## Otvorena pitanja
+              - Kolika je visina stropa u hodniku?
+
+  - match:
+      tool: create_package
+    respond:
+      text: "Dodao sam ormar."

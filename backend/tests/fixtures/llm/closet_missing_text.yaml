@@ -1,0 +1,16 @@
+description: >
+  The agent tries to change a height that is not in the package "Ugradbeni ormar", is told the
+  text was not found, and says so. It is the project's first package, number 1.
+steps:
+  - match:
+      tool: edit_package
+      last_user_contains: visinu ormara
+    respond:
+      tool_calls:
+        - name: edit_package
+          input: { package: 1, old_text: "visina 300 cm", new_text: "visina 280 cm" }
+
+  - match:
+      tool: edit_package
+    respond:
+      text: "Nisam našao tu mjeru."

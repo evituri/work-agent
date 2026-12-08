@@ -1,0 +1,29 @@
+description: >
+  Adapter check: the developer's own tests showing the Claude adapter works against the
+  fake AI server. Not tied to a test case. Each step is picked
+  by a marker in the system prompt, so the developer's tests choose the answer.
+steps:
+  # chat(): plain text answer
+  - match:
+      system_contains: "[adapter:text]"
+    repeat: true
+    respond:
+      text: "Dobar dan! Kako vam mogu pomoći?"
+
+  # chat() / stream_chat(): a tool call, offered tool "echo"
+  - match:
+      system_contains: "[adapter:tool]"
+      tool: echo
+    repeat: true
+    respond:
+      text: "Pozivam alat."
+      tool_calls:
+        - name: echo
+          input: { value: "pong", count: 2 }
+
+  # structured(): JSON for a schema titled "AdapterAnswer"
+  - match:
+      schema: AdapterAnswer
+    repeat: true
+    respond:
+      json: { answer: "pong", confidence: 0.9 }
